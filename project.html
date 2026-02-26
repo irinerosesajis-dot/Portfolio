@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calender Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calcu">
+    <h1>Age Calculator</h1>
+    <label>DOB</label>
+    <input type="date" id="birthdate"><br>
+    <button class="click" onclick="calculate()">Calculate</button><br>
+    <a href="index.html"><button class="click1">BackTo Home</button>
+    <h1 id="result"></h1>
+    <script>
+        function calculate(){
+            var input = document.getElementById("birthdate").value;
+
+        // Check if empty
+            if (input === "") {
+            document.getElementById("result").innerHTML = "Please select a valid date.";
+            return;
+            }
+            var d=new Date(document.getElementById("birthdate").value);
+            const today=new Date();
+             if (!d || d > today) {
+                document.getElementById("result").innerHTML = "Please select a valid birthdate.";
+                return;
+            }
+
+            var years = today.getFullYear() - d.getFullYear();
+            //const difftime=Math.abs(dob-today);
+            //const diffday=Math.ceil(difftime/1000*60*60*24)
+             var monthDiff = today.getMonth() - d.getMonth();
+            if (monthDiff < 0 || 
+               (monthDiff === 0 && today.getDate() < d.getDate())) {
+                years--;
+            }
+
+            document.getElementById("result").innerHTML ="You have lived " + years + " years.";
+        }               
+    </script>
+    </div>
+</body>
+</html>
